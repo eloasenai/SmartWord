@@ -155,6 +155,68 @@ namespace SmartWord.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("SmartWord.Model.Carro", b =>
+                {
+                    b.Property<Guid>("CarroId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Marca")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Modelo")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<double?>("PersBateria")
+                        .IsRequired()
+                        .HasColumnType("float");
+
+                    b.Property<string>("Placa")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid?>("UsuarioId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("UsuarioId1")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("CarroId");
+
+                    b.HasIndex("UsuarioId1");
+
+                    b.ToTable("Carro");
+                });
+
+            modelBuilder.Entity("SmartWord.Model.HistoricoDeRecarga", b =>
+                {
+                    b.Property<Guid>("HistoricoDeRecargaId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("CarroId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("DiaDaRecarga")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Lugar")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Relatório")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("HistoricoDeRecargaId");
+
+                    b.HasIndex("CarroId");
+
+                    b.ToTable("HistoricoDeRecarga");
+                });
+
             modelBuilder.Entity("SmartWord.Model.Usuario", b =>
                 {
                     b.Property<string>("Id")
@@ -275,6 +337,26 @@ namespace SmartWord.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("SmartWord.Model.Carro", b =>
+                {
+                    b.HasOne("SmartWord.Model.Usuario", "Usuario")
+                        .WithMany()
+                        .HasForeignKey("UsuarioId1");
+
+                    b.Navigation("Usuario");
+                });
+
+            modelBuilder.Entity("SmartWord.Model.HistoricoDeRecarga", b =>
+                {
+                    b.HasOne("SmartWord.Model.Carro", "Carro")
+                        .WithMany()
+                        .HasForeignKey("CarroId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Carro");
                 });
 #pragma warning restore 612, 618
         }
