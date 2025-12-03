@@ -42,8 +42,25 @@ namespace SmartWord.Controllers
             return chatbotRequest;
         }
 
+        // 🚀🚀🚀 AQUI ESTÁ O ENDPOINT DO CHATBOT QUE VOCÊ PEDIU
+        [HttpPost("chat")]
+        public IActionResult Chat([FromBody] ChatbotRequest request)
+        {
+            if (string.IsNullOrWhiteSpace(request.Pergunta))
+                return BadRequest(new { resposta = "Pergunta inválida." });
+
+            // Resposta simulada
+            var resposta = $"Você perguntou: {request.Pergunta}";
+
+            return Ok(new
+            {
+                resposta = resposta
+            });
+        }
+        // 🚀🚀🚀 FIM DO ENDPOINT DO CHATBOT
+
+
         // PUT: api/ChatbotRequests/5
-        // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
         [HttpPut("{id}")]
         public async Task<IActionResult> PutChatbotRequest(int id, ChatbotRequest chatbotRequest)
         {
@@ -74,7 +91,6 @@ namespace SmartWord.Controllers
         }
 
         // POST: api/ChatbotRequests
-        // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
         [HttpPost]
         public async Task<ActionResult<ChatbotRequest>> PostChatbotRequest(ChatbotRequest chatbotRequest)
         {

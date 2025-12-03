@@ -187,7 +187,47 @@ namespace SmartWord.Migrations
 
                     b.HasIndex("UsuarioId1");
 
-                    b.ToTable("Carro");
+                    b.ToTable("Carros", (string)null);
+                });
+
+            modelBuilder.Entity("SmartWord.Model.ChatbotRequest", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("Data")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Pergunta")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("ChatbotPerguntas", (string)null);
+                });
+
+            modelBuilder.Entity("SmartWord.Model.ChatbotResponse", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("RequestId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Resposta")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("ChatbotRespostas", (string)null);
                 });
 
             modelBuilder.Entity("SmartWord.Model.HistoricoDeRecarga", b =>
@@ -214,7 +254,7 @@ namespace SmartWord.Migrations
 
                     b.HasIndex("CarroId");
 
-                    b.ToTable("HistoricoDeRecarga");
+                    b.ToTable("Historicos", (string)null);
                 });
 
             modelBuilder.Entity("SmartWord.Model.Usuario", b =>
